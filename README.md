@@ -35,8 +35,7 @@ AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning/
 ├── README.md                                                    # Project documentation
 └── saved_models/
     └── deepfer_resnet50v2.h5                                    # Trained model weights
-
-    ```
+ ```
 ## Quick start
 
 1. Use **Python 3.10+** (or the version you use for TensorFlow on your OS).
