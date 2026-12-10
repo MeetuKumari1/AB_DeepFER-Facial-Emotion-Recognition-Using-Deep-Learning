@@ -11,17 +11,32 @@
 - Training with **Adam**, **categorical cross-entropy**, and callbacks (**ModelCheckpoint**, **EarlyStopping**, **ReduceLROnPlateau**)
 - Notebook workflows for **model training**, **evaluation**, and **application-style** use (e.g. webcam or static images, as implemented in the notebook cells)
 
-## Repository contents
+# DeepFER: Facial Emotion Recognition Using Deep Learning
 
-| Path | Description |
-|------|-------------|
-| `DeepFER__Facial_Emotion_Recognition_Using_Deep_Learning.ipynb` | Main notebook: data prep, training, evaluation, and inference-related code |
-| `images/` | Expected location for extracted dataset (e.g. `images/train`, `images/test`) after you unzip your archive |
-| `Face Emotion Recognition Dataset (1).zip` | Example bundled dataset archive (filename may vary on your machine) |
-| `README.md` | This file |
+## Project Overview
+**DeepFER** is an end-to-end deep learning computer vision system that classifies human facial expressions into seven distinct emotion categories: **Angry, Disgust, Fear, Happy, Neutral, Sad, and Surprise**. Built using Transfer Learning (`ResNet50V2`) and deployed via **Streamlit**, the application supports both static image uploads and real-time webcam inference.
 
-There is **no** separate `app.py` or `app/` folder in this repository snapshot; run everything from the notebook above.
+---
 
+## Key Technical Highlights
+- **Architecture:** Pre-trained `ResNet50V2` (`224x224x3` input) fine-tuned with custom classification layers (`GlobalAveragePooling2D`, `BatchNormalization`, `Dropout`, and a 7-class `Softmax` output).
+- **Class Imbalance Mitigation:** Applied balanced class weights (`sklearn.utils.class_weight.compute_class_weight`) during training to counteract the under-representation of classes such as *Disgust*.
+- **Data Augmentation:** Real-time augmentation via `ImageDataGenerator` (rotation, width/height shifts, zoom, horizontal flips, and brightness variation) alongside `resnet_v2.preprocess_input`.
+- **Real-Time Inference Pipeline:** OpenCV Haar Cascade face detection paired with cached TensorFlow inference in Streamlit.
+
+---
+
+## Repository Structure
+```text
+AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning/
+├── DeepFER__Facial_Emotion_Recognition_Using_Deep_Learning.ipynb  # Full EDA, training & evaluation notebook
+├── app.py                                                       # Streamlit web application
+├── requirements.txt                                             # Python dependencies
+├── README.md                                                    # Project documentation
+└── saved_models/
+    └── deepfer_resnet50v2.h5                                    # Trained model weights
+
+    ```
 ## Quick start
 
 1. Use **Python 3.10+** (or the version you use for TensorFlow on your OS).
