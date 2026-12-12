@@ -18,13 +18,13 @@ EMOTION_LABELS = ['Angry', 'Disgust', 'Fear', 'Happy', 'Neutral', 'Sad', 'Surpri
 
 # Resolve model path relative to app.py
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "saved_models", "deepfer_resnet50v2.h5")
+MODEL_PATH = os.path.join(BASE_DIR, "emotion_recognition_model_v3.h5")
 
 @st.cache_resource
 def get_emotion_model():
     if not os.path.exists(MODEL_PATH):
         return None
-    return load_model(MODEL_PATH)
+    return load_model(MODEL_PATH, compile=False)
 
 @st.cache_resource
 def get_face_cascade():
@@ -50,7 +50,7 @@ face_cascade = get_face_cascade()
 if model is None:
     st.error(
         f"Model file not found at `{MODEL_PATH}`. "
-        "Please place your trained `.h5` model inside the `saved_models/` folder."
+        "Please place `emotion_recognition_model_v3.h5` in the project root folder."
     )
     st.stop()
 
