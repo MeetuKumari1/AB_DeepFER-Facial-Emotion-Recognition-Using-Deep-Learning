@@ -2,7 +2,6 @@
 
 **Author:** Meetu Kumari  
 **Project Type:** Deep Learning for Computer Vision  
-**Repository:** [MeetuKumari1/AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning](https://github.com/MeetuKumari1/AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning)
 
 ## Introduction
 
@@ -37,9 +36,9 @@ AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning/
 │       └── ...
 └── README.md
 ```
-````
+
 Note - (The dataset and the images file are very large. even zipped files are not getting uploaded here. If you need dm me.)
-````
+
 
 | Path | Description |
 |------|-------------|
