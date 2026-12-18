@@ -37,6 +37,9 @@ AB_DeepFER-Facial-Emotion-Recognition-Using-Deep-Learning/
 │       └── ...
 └── README.md
 ```
+````
+Note - (The dataset and the images file are very large. even zipped files are not getting uploaded here. If you need dm me.)
+````
 
 | Path | Description |
 |------|-------------|
